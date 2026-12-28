@@ -132,6 +132,8 @@ html[data-now="2"] .top { color: #33060c; }
 .menu-item:not(:disabled):is(:hover, :focus-visible), .menu-item[aria-expanded="true"] { background: #0a66d8; color: #fff; outline: 0; box-shadow: none; }
 .menu-item:not(:disabled):is(:hover, :focus-visible) kbd { color: #fff; }
 .menu--list { top: 0; right: calc(100% + 4px); width: 184px; }
+.menu--sessions { width: 290px; } .menu--sessions .menu-item { padding: 5px 10px; } .menu--sessions i { display: block; font-style: normal; } .menu--sessions small { font-size: 11px; color: #5c5c62; }
+.menu--sessions .menu-item:is(:hover, :focus-visible) small { color: #fff; } .menu-group { margin: 6px 10px 2px; font-size: 11px; font-weight: 600; color: #5c5c62; }
 .desk-bubble { --fill: #fff; font-size: calc(15px * var(--size, 1)); background: color-mix(in srgb, var(--fill) var(--solid, 100%), transparent); }
 .desk-bubble b { font-size: calc(26px * var(--size, 1)); }
 
@@ -230,6 +232,6 @@ html[data-now="2"] .top { color: #33060c; }
 }
 @media (max-width: 699px) {
   .menu { font-size: 15px; right: 10px; } .menu-item { min-height: 44px; }
-  .menu--list { right: 0; top: 0; width: 100%; } .menu--list .menu-item { min-height: 42px; }
+  .menu--list, .menu--sessions { right: 0; top: 0; width: 100%; background: #f6f6f8; } .menu--sessions small, .menu-group { font-size: 13px; } .menu--list .menu-item { min-height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .key, .switch::before { transition: none; } }

@@ -37,7 +37,38 @@ export function createMenu({ look, pets }) {
       },
     }
   }
+  /** The sessions as the app lists them. The page has none to open, so a click only closes the menu. */
+  function createSessions({ item, list }) {
+    const rows = [['needsYou', 'needsYou', () => say('needsYou')], ['working', 'running', () => say('running')[1]], ['finished', 'done', () => say('finished')]].map(([group, pose, detail]) => {
+      const title = document.createElement('p'), row = document.createElement('button')
+      title.className = 'menu-group'
+      title.setAttribute('role', 'presentation')
+      Object.assign(row, { type: 'button', className: 'menu-item' })
+      row.setAttribute('role', 'menuitem')
+      row.innerHTML = '<canvas></canvas><span><i></i><small></small></span><kbd></kbd>'
+      row.addEventListener('click', () => close(true))
+      list.append(title, row)
+      return { group, pose, detail, title, row }
+    })
+    return {
+      item, list,
+      show(isOpen) {
+        list.hidden = !isOpen
+        item.setAttribute('aria-expanded', isOpen)
+      },
+      refresh() {
+        rows.forEach(({ group, pose, detail, title, row }, index) => {
+          title.textContent = say('app')[group]
+          drawSmall(row.querySelector('canvas'), pose, 0, pets.skin)
+          row.querySelector('i').textContent = say('chats')[index]
+          row.querySelector('small').textContent = detail()
+          row.querySelector('kbd').textContent = say('times')[index]
+        })
+      },
+    }
+  }
   const lists = [
+    createSessions({ item: byId('menu-sessions'), list: byId('menu-chats') }),
     createList({ item: byId('menu-animal'), list: byId('menu-animals'), ids: ANIMAL_IDS, names: 'animals', skin: (id) => skinOf(id, pets.coat), chosen: () => pets.animal, pick: pets.pickAnimal }),
     createList({ item: byId('menu-color'), list: byId('menu-colors'), ids: Object.keys(COATS), names: 'coats', skin: (id) => id, chosen: () => pets.coat, pick: pets.pickCoat }),
   ]
@@ -51,7 +82,7 @@ export function createMenu({ look, pets }) {
   function open() {
     menu.hidden = false
     opener.setAttribute('aria-expanded', true)
-    bigItem.focus({ preventScroll: true })
+    lists[0].item.focus({ preventScroll: true })
   }
   function close(isFocusBack = false) {
     if (menu.hidden) return

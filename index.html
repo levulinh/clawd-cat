@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16&display=swap">
-<link rel="stylesheet" href="v-902d0d8cdf/style.css">
+<link rel="stylesheet" href="v-81444cb6a4/style.css">
 </head>
 <body>
 <a data-t="skip" class="skip" href="#ro">Tới phần cần biết</a>
@@ -64,7 +64,7 @@
   </div>
   <section class="try" id="thu">
     <h2 data-t="try">Thử ngay trên trang</h2>
-    <p data-t="tryText">Kéo góc dưới bên phải để đổi cỡ mèo. Bấm mèo nhỏ trên menu bar để mở menu. Khi bạn ẩn mèo to, mèo nhỏ báo việc thay, kèm cả bong bóng.</p>
+    <p data-t="tryText">Kéo góc dưới bên phải để đổi cỡ mèo. Bấm mèo nhỏ trên menu bar rồi vào Các session để xem session nào đang chờ. Khi bạn ẩn mèo to, mèo nhỏ báo việc thay.</p>
     <div class="desk" id="desk">
       <canvas class="wall" id="wall" aria-hidden="true"></canvas>
       <div class="bar"><span aria-hidden="true">Claude</span><button class="small-cat" type="button" id="small" data-t-label="openMenu" aria-label="Mở menu của Clawd" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><canvas></canvas></button><span aria-hidden="true">09:41</span></div>
@@ -73,6 +73,8 @@
       <div class="menu" id="menu" role="menu" data-t-label="menu" aria-label="Menu của Clawd" hidden>
         <div class="menu-head" role="presentation"><canvas></canvas><p><b id="menu-now"></b><span>website</span></p></div>
         <hr>
+        <button class="menu-item menu-item--more" type="button" role="menuitem" id="menu-sessions" aria-haspopup="menu" aria-expanded="false"><span data-app="sessions">Các session</span></button>
+        <hr>
         <button class="menu-item" type="button" role="menuitemcheckbox" id="menu-big"><span data-app="showBig">Hiện mèo to</span></button>
         <button class="menu-item menu-item--more" type="button" role="menuitem" id="menu-animal" aria-haspopup="menu" aria-expanded="false"><span data-app="animal">Con vật</span></button>
         <button class="menu-item menu-item--more" type="button" role="menuitem" id="menu-color" aria-haspopup="menu" aria-expanded="false"><span data-app="catColor">Màu mèo</span></button>
@@ -80,6 +82,7 @@
         <hr>
         <button class="menu-item" type="button" role="menuitem" id="menu-settings" data-go="#prefs"><span data-app="openSettings">Cài đặt…</span><kbd>⌘,</kbd></button>
         <button class="menu-item" type="button" role="menuitem" disabled><span data-app="quit">Thoát Clawd</span><kbd>⌘Q</kbd></button>
+        <div class="menu menu--list menu--sessions" id="menu-chats" role="menu" data-app-label="sessions" aria-label="Các session" hidden></div>
         <div class="menu menu--list" id="menu-animals" role="menu" data-app-label="animal" aria-label="Con vật" hidden></div>
         <div class="menu menu--list" id="menu-colors" role="menu" data-app-label="catColor" aria-label="Màu mèo" hidden></div>
       </div>
@@ -114,6 +117,7 @@
         <h3 data-app="general">Chung</h3>
         <div class="prefs-card">
           <div class="prefs-row"><p><span data-app="showBig">Hiện mèo to</span><small data-app="showBigNote">Khi ẩn, mèo nhỏ trên menu bar báo thay.</small></p><button class="switch" type="button" role="switch" id="prefs-big" data-app-label="showBig" aria-label="Hiện mèo to"></button></div>
+          <div class="prefs-row"><span data-app="jump">Tới session đang chờ: ⌃⌥⌘J</span><button class="switch" type="button" role="switch" id="prefs-jump" data-app-label="jump" aria-label="Tới session đang chờ: ⌃⌥⌘J" aria-checked="false"></button></div>
           <div class="prefs-row"><p><span data-app="listen">Nghe Claude Code</span><small data-app="listenNote">Thêm hook vào ~/.claude/settings.json.</small></p><button class="switch" type="button" role="switch" id="prefs-listen" data-app-label="listen" aria-label="Nghe Claude Code" aria-checked="true"></button></div>
           <div class="prefs-row"><span data-app="startAtLogin">Tự chạy khi mở máy</span><button class="switch" type="button" role="switch" id="prefs-login" data-app-label="startAtLogin" aria-label="Tự chạy khi mở máy"></button></div>
           <label class="prefs-row"><span data-app="languageTitle">Ngôn ngữ</span><select id="prefs-language"><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option></select></label>
@@ -143,16 +147,16 @@
       <li><b data-t="fact3">Không lộ lệnh gốc</b><span data-t="fact3Text">Câu lệnh có thể chứa mật khẩu, nên bong bóng chỉ hiện phần mô tả.</span></li>
       <li><b data-t="fact4">8 con vật, 10 màu mèo</b><span data-t="fact4Text">Kích thước và độ trong suốt chỉnh riêng cho con vật và bong bóng. Nền bong bóng mờ đi, chữ vẫn rõ.</span></li>
       <li><b data-t="fact5">Gọn trên màn hình</b><span data-t="fact5Text">Bầu trời và thời tiết chỉ có ở trang này. Trên Mac, bạn chỉ thấy mèo và bong bóng trên nền trong suốt.</span></li>
-      <li><b data-t="fact6">Phiên bản 0.1</b><span data-t="fact6Text">Đây là bản phát hành đầu tiên, có tiếng Việt và tiếng Anh. Clawd vẫn đang được hoàn thiện.</span></li>
+      <li><b data-t="fact6">Phiên bản 0.2</b><span data-t="fact6Text">Mới: xem mọi session trong một danh sách và nhảy tới session đang chờ bằng phím tắt. Clawd có tiếng Việt và tiếng Anh, và vẫn đang được hoàn thiện.</span></li>
     </ul>
     <footer class="earth">
       <canvas id="earth" aria-hidden="true"></canvas>
       <p class="word" id="word" role="img" aria-label="Clawd">Clawd</p>
-      <p class="small"><span data-t="version">Phiên bản 0.1, 2026</span><span data-t="own">Dự án cá nhân, không liên kết với Anthropic</span></p>
+      <p class="small"><span data-t="version">Phiên bản 0.2, 2026</span><span data-t="own">Dự án cá nhân, không liên kết với Anthropic</span></p>
     </footer>
   </section>
 </main>
-<script src="v-902d0d8cdf/lang.js"></script>
-<script type="module" src="v-902d0d8cdf/main.js"></script>
+<script src="v-81444cb6a4/lang.js"></script>
+<script type="module" src="v-81444cb6a4/main.js"></script>
 </body>
 </html>
