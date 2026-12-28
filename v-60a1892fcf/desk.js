@@ -1,5 +1,7 @@
 // A small Mac to try the cat on: the small cat has the menu, hiding the big one lets it take over, dragging the corner resizes.
 import { drawCat, drawSmall, frameName, headroom } from './cat.js'
+import { createChats } from './chats.js'
+import { createLitter } from './litter.js'
 import { createMenu } from './menu.js'
 import { WORK, WORK_TIME, paceOf } from './work.js'
 
@@ -13,7 +15,14 @@ const byId = (id) => document.getElementById(id)
 export function createDesk({ pets, look, isStill }) {
   const desk = byId('desk'), big = byId('desk-cat'), bigCanvas = big.querySelector('canvas'), grip = byId('grip'), small = byId('small'), bubble = byId('desk-bubble'), log = byId('log'), hide = byId('hide')
   const smallCanvas = small.querySelector('canvas')
-  const menu = createMenu({ look, pets })
+  const chats = createChats({ pets }), menu = createMenu({ look, pets, chats })
+  const title = desk.querySelector('.window p')
+  const litter = createLitter({
+    chats,
+    onOpen: ({ name }) => { title.textContent = name },
+    // Like the app: the bubble makes way for the list.
+    onToggle: (isOpen) => { bubble.classList.toggle('is-away', isOpen) },
+  })
   let isHidden = false, start = null, cell = NORMAL, step = -1, width = 0, shownPose = ''
 
   /** The largest cat that leaves room for its bubble. */
@@ -45,6 +54,7 @@ export function createDesk({ pets, look, isStill }) {
   look.onChange((now) => {
     isHidden = !now.isBigShown
     big.hidden = isHidden
+    if (isHidden) litter.close()
     nameSwitch()
     bigCanvas.style.opacity = now.catOpacity
     bigCanvas.style.setProperty('--outline', `${Math.round(now.outline * 100)}%`)
@@ -96,6 +106,8 @@ export function createDesk({ pets, look, isStill }) {
     translate() {
       nameSwitch()
       menu.refresh()
+      litter.refresh()
+      title.textContent = 'website'
       if (step < 0) return
       bubble.querySelector('b').textContent = STEPS[step].text
       ;[...log.children].forEach((item) => { item.textContent = STEPS.find(({ pose }) => pose === item.dataset.pose).line })

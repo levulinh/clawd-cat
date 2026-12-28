@@ -5,7 +5,7 @@ import { ANIMAL_IDS, COATS, drawSmall, skinOf } from './cat.js'
 const CROSSING = 300
 const byId = (id) => document.getElementById(id)
 
-export function createMenu({ look, pets }) {
+export function createMenu({ look, pets, chats }) {
   const opener = byId('small'), menu = byId('menu'), bigItem = byId('menu-big'), loginItem = byId('menu-login')
   const picture = menu.querySelector('canvas')
 
@@ -39,17 +39,21 @@ export function createMenu({ look, pets }) {
   }
   /** The sessions as the app lists them. The page has none to open, so a click only closes the menu. */
   function createSessions({ item, list }) {
-    const rows = [['needsYou', 'needsYou', () => say('needsYou')], ['working', 'running', () => say('running')[1]], ['finished', 'done', () => say('finished')]].map(([group, pose, detail]) => {
+    const createRow = ({ group, pose, skin, name, text, time }, isFirst) => {
       const title = document.createElement('p'), row = document.createElement('button')
       title.className = 'menu-group'
       title.setAttribute('role', 'presentation')
+      title.textContent = say('app')[group]
       Object.assign(row, { type: 'button', className: 'menu-item' })
       row.setAttribute('role', 'menuitem')
       row.innerHTML = '<canvas></canvas><span><i></i><small></small></span><kbd></kbd>'
+      drawSmall(row.querySelector('canvas'), pose, 0, skin)
+      row.querySelector('i').textContent = name
+      row.querySelector('small').textContent = text
+      row.querySelector('kbd').textContent = time
       row.addEventListener('click', () => close(true))
-      list.append(title, row)
-      return { group, pose, detail, title, row }
-    })
+      return isFirst ? [title, row] : [row]
+    }
     return {
       item, list,
       show(isOpen) {
@@ -57,13 +61,8 @@ export function createMenu({ look, pets }) {
         item.setAttribute('aria-expanded', isOpen)
       },
       refresh() {
-        rows.forEach(({ group, pose, detail, title, row }, index) => {
-          title.textContent = say('app')[group]
-          drawSmall(row.querySelector('canvas'), pose, 0, pets.skin)
-          row.querySelector('i').textContent = say('chats')[index]
-          row.querySelector('small').textContent = detail()
-          row.querySelector('kbd').textContent = say('times')[index]
-        })
+        const all = chats.all
+        list.replaceChildren(...all.flatMap((chat, index) => createRow(chat, chat.group !== all[index - 1]?.group)))
       },
     }
   }
@@ -130,6 +129,7 @@ export function createMenu({ look, pets }) {
     byId('menu-color').hidden = pets.animal !== 'cat'
   }
   look.onChange(refresh)
+  chats.onChange(refresh)
   refresh()
 
   return {
