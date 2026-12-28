@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clawd: con mèo canh Claude Code trên Mac</title>
-<meta name="description" content="Con mèo pixel nổi trên màn hình Mac, báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt.">
+<title>Clawd: thú cưng pixel báo việc Claude Code trên Mac</title>
+<meta name="description" content="Clawd nổi trên màn hình Mac và báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt. Miễn phí, có 8 con vật để chọn.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Clawd: con mèo canh Claude Code trên Mac">
-<meta property="og:description" content="Con mèo pixel nổi trên màn hình Mac, báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt.">
+<meta property="og:title" content="Clawd: thú cưng pixel báo việc Claude Code trên Mac">
+<meta property="og:description" content="Clawd nổi trên màn hình Mac và báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt. Miễn phí, có 8 con vật để chọn.">
 <meta property="og:image" content="https://clawd-cat.pages.dev/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#76c4ce">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16&display=swap">
-<link rel="stylesheet" href="v-c675c3eaf9/style.css">
+<link rel="stylesheet" href="v-902d0d8cdf/style.css">
 </head>
 <body>
 <a data-t="skip" class="skip" href="#ro">Tới phần cần biết</a>
@@ -33,38 +33,38 @@
     <div class="scenes">
       <section class="scene" id="ngay" data-scene>
         <h1 data-t="h1">Mèo canh Claude</h1>
-        <p data-t="intro">Clawd là con mèo pixel nổi trên màn hình Mac, trông Claude Code giùm bạn. Không thích mèo thì chọn con khác.</p>
-        <div class="row"><a data-t="start" class="key" href="#lam" data-go="#lam">Giao việc cho Claude</a><a data-t="get" class="key key--alt" href="#cai" data-go="#cai">Tải cho Mac</a></div>
+        <p data-t="intro">Clawd nổi trên màn hình Mac, báo khi Claude Code làm xong, gặp lỗi hoặc cần bạn duyệt. Bạn cứ yên tâm làm việc khác.</p>
+        <div class="row"><a data-t="start" class="key" href="#lam" data-go="#lam">Xem Clawd làm việc</a><a data-t="get" class="key key--alt" href="#cai" data-go="#cai">Tải cho Mac</a></div>
         <div class="pets"><p><span data-t="pickAnimal">Chọn con vật:</span> <b id="animal-name">Mèo</b></p><div class="animals" id="animals" role="group" data-app-label="animal" aria-label="Con vật"></div></div>
-        <fieldset class="coats" id="coats"><legend><span data-t="coat">Chọn màu mèo:</span> <b id="coat-name">Cam đất</b></legend></fieldset>
+        <fieldset class="coats" id="coats"><legend><span data-t="coat">Chọn màu lông:</span> <b id="coat-name">Cam đất</b></legend></fieldset>
       </section>
       <section class="scene" id="lam" data-scene>
-        <h2 data-t="work">Claude làm gì, nó làm nấy</h2>
-        <p data-t="workText">Đọc file thì soi kính lúp, chạy lệnh thì mở terminal, tra web thì ôm quả địa cầu. Bong bóng ghi tên session và việc đang làm.</p>
+        <h2 data-t="work">Nhìn là biết Claude làm gì</h2>
+        <p data-t="workText">Đọc file thì soi kính lúp, chạy lệnh thì ngồi bên terminal, tra web thì ôm quả địa cầu. Bong bóng ghi rõ tên session và việc đang làm.</p>
         <div class="row works" id="works" role="group" data-t-label="works" aria-label="Chọn việc cho Claude"></div>
       </section>
       <section class="scene" id="can" data-scene>
         <h2 data-t="ask">Claude cần bạn</h2>
-        <p data-t="askText">Mèo giơ tay tới khi bạn trả lời. Trên máy, bấm vào mèo là tới đúng session đang hỏi: cho Claude chạy test không?</p>
+        <p data-t="askText">Mèo giơ tay cho tới khi bạn trả lời. Bấm vào mèo để mở session đang chờ trong app Claude, hoặc mở terminal bạn đang dùng. Thử nhé: cho Claude chạy test không?</p>
         <div class="row"><button data-t="allow" class="key" type="button" id="allow" data-go="#xong">Cho phép</button><button data-t="deny" class="key key--alt" type="button" data-go="#ngu">Từ chối</button></div>
       </section>
       <section class="scene" id="xong" data-scene>
-        <h2 data-t="done">Xong, bắn pháo hoa</h2>
-        <p data-t="doneText">Mèo nhảy mừng 8 giây rồi thôi, không đòi bạn bấm tắt.</p>
+        <h2 data-t="done">Xong việc, ăn mừng</h2>
+        <p data-t="doneText">Mèo nhảy mừng trong 8 giây rồi tự nghỉ. Bạn không phải tắt thông báo nào.</p>
       </section>
       <section class="scene" id="loi" data-scene>
-        <h2 data-t="fail">Lỗi thì trời mưa</h2>
-        <p data-t="failText">Claude dừng giữa chừng, mèo khóc để bạn biết mà quay lại.</p>
+        <h2 data-t="fail">Gặp lỗi, biết sớm</h2>
+        <p data-t="failText">Khi Claude dừng giữa chừng, mèo khóc để bạn kịp quay lại xử lý.</p>
       </section>
       <section class="scene" id="ngu" data-scene>
         <h2 data-t="sleep">Hết việc thì ngủ</h2>
-        <p data-t="sleepText">Vuốt qua vuốt lại trên người nó: nó cười, nhồi chân và thả tim, rồi ngủ tiếp.</p>
+        <p data-t="sleepText">Vuốt qua vuốt lại để cưng nựng. Mèo sẽ cười, nhồi chân, thả vài trái tim rồi ngủ tiếp.</p>
       </section>
     </div>
   </div>
   <section class="try" id="thu">
-    <h2 data-t="try">Nuôi thử một con</h2>
-    <p data-t="tryText">Kéo góc dưới bên phải của mèo để đổi cỡ. Bấm mèo nhỏ trên menu bar để mở menu; ẩn mèo to thì con nhỏ làm thay, bóng chat chuyển lên theo.</p>
+    <h2 data-t="try">Thử ngay trên trang</h2>
+    <p data-t="tryText">Kéo góc dưới bên phải để đổi cỡ mèo. Bấm mèo nhỏ trên menu bar để mở menu. Khi bạn ẩn mèo to, mèo nhỏ báo việc thay, kèm cả bong bóng.</p>
     <div class="desk" id="desk">
       <canvas class="wall" id="wall" aria-hidden="true"></canvas>
       <div class="bar"><span aria-hidden="true">Claude</span><button class="small-cat" type="button" id="small" data-t-label="openMenu" aria-label="Mở menu của Clawd" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><canvas></canvas></button><span aria-hidden="true">09:41</span></div>
@@ -88,8 +88,8 @@
     <div class="row"><button data-t="hide" class="key" type="button" id="hide">Ẩn mèo to</button></div>
   </section>
   <section class="try tune" id="chinh">
-    <h2 data-t="tune">Chỉnh tới khi ưng</h2>
-    <p data-t="tuneText">Đây là cửa sổ Cài đặt của app, bấm và kéo thử được. Con vật và màu đổi ở mọi chỗ trên trang; cỡ, viền và độ trong suốt đổi cả mèo trên màn hình ở trên.</p>
+    <h2 data-t="tune">Chỉnh theo ý bạn</h2>
+    <p data-t="tuneText">Đây là cửa sổ Cài đặt của Clawd, dùng thử được ngay. Đổi con vật, màu hay kích thước, kết quả hiện luôn trên trang.</p>
     <div class="prefs" id="prefs" role="group" data-app-label="settingsTitle" aria-label="Cài đặt Clawd">
       <div class="prefs-stage" id="prefs-stage" aria-hidden="true">
         <canvas class="wall" id="prefs-wall"></canvas>
@@ -125,34 +125,34 @@
   </section>
   <section class="try install" id="cai">
     <h2 data-t="install">Cài trên Mac</h2>
-    <p data-t="installText">Cần macOS 14 trở lên và Claude Code. App miễn phí, nặng chưa tới 1 MB, chạy cả chip Apple lẫn Intel.</p>
+    <p data-t="installText">Miễn phí, chưa tới 1 MB. Cần macOS 14 trở lên và Claude Code. Chạy trên chip Apple và Intel; bản Intel chưa được thử trên máy thật.</p>
     <div class="row"><a data-t="download" class="key" id="download" href="https://github.com/levulinh/clawd-cat/releases/latest/download/Clawd.dmg">Tải Clawd.dmg</a></div>
     <ol class="steps">
-      <li><b data-t="step1">Kéo vào Applications</b><span data-t="step1Text">Mở file Clawd.dmg vừa tải rồi kéo Clawd sang thư mục Applications.</span></li>
-      <li><b data-t="step2">Cho phép mở lần đầu</b><span data-t="step2Text">Bản này chưa được Apple xác minh nên macOS sẽ chặn. Bấm mở Clawd một lần, rồi vào Cài đặt hệ thống › Quyền riêng tư & Bảo mật, kéo xuống và bấm Vẫn mở.</span></li>
-      <li><b data-t="step3">Bấm Kết nối</b><span data-t="step3Text">Clawd hỏi trước khi thêm hook vào ~/.claude/settings.json, và sao lưu file cũ ngay bên cạnh.</span></li>
-      <li><b data-t="step4">Giao việc cho Claude</b><span data-t="step4Text">Gửi một câu trong Claude Code là mèo thức dậy. Session mở từ trước mà nó chưa nghe thì mở lại session đó.</span></li>
+      <li><b data-t="step1">Kéo vào Applications</b><span data-t="step1Text">Mở file Clawd.dmg vừa tải, rồi kéo Clawd vào thư mục Applications.</span></li>
+      <li><b data-t="step2">Cho phép mở app</b><span data-t="step2Text">macOS chặn Clawd ở lần mở đầu tiên, vì bản này chưa được Apple xác minh. Vào Cài đặt hệ thống › Quyền riêng tư & Bảo mật, kéo xuống và bấm Vẫn mở.</span></li>
+      <li><b data-t="step3">Bấm Kết nối</b><span data-t="step3Text">Clawd xin phép trước khi thêm hook vào ~/.claude/settings.json, và sao lưu file cũ ngay bên cạnh.</span></li>
+      <li><b data-t="step4">Giao việc cho Claude</b><span data-t="step4Text">Gửi một yêu cầu trong Claude Code, mèo sẽ thức dậy. Nếu session mở từ trước chưa có phản hồi, hãy mở lại session đó.</span></li>
     </ol>
-    <p class="remove" data-t="remove">Muốn gỡ: tắt “Nghe Claude Code” trong Cài đặt của Clawd, thoát app rồi xoá nó khỏi Applications.</p>
+    <p class="remove" data-t="remove">Gỡ cài đặt: tắt “Nghe Claude Code” trong Cài đặt của Clawd, thoát app, rồi xoá Clawd khỏi Applications.</p>
   </section>
   <section class="under" id="ro">
-    <h2 data-t="facts">Dưới lớp tuyết</h2>
+    <h2 data-t="facts">Điều cần biết</h2>
     <ul class="facts">
-      <li><b data-t="fact1">Mèo không bấm thay bạn</b><span data-t="fact1Text">Cho phép hay từ chối vẫn là bạn bấm trong Claude Code.</span></li>
-      <li><b data-t="fact2">Không gì rời khỏi máy</b><span data-t="fact2Text">Mèo đọc hook, trạng thái session và nhật ký của app Claude ngay trên máy, không dùng mạng.</span></li>
-      <li><b data-t="fact3">Lệnh gốc được giấu</b><span data-t="fact3Text">Lệnh có thể chứa mật khẩu, nên bong bóng chỉ ghi phần mô tả.</span></li>
-      <li><b data-t="fact4">Chỉnh theo ý bạn</b><span data-t="fact4Text">Có 8 con vật, riêng mèo có 10 màu. Cỡ và độ trong suốt chỉnh riêng cho con vật và cho bong bóng; nền mờ đi, chữ vẫn rõ.</span></li>
-      <li><b data-t="fact5">Trên Mac không có thời tiết</b><span data-t="fact5Text">Bầu trời chỉ có ở trang này. Trên máy bạn chỉ có mèo và bong bóng, nền trong suốt.</span></li>
-      <li><b data-t="fact6">Bản đầu tiên</b><span data-t="fact6Text">Đây là bản 0.1, có tiếng Việt và tiếng Anh. Lỗi vặt chắc còn, tính năng cũng còn thêm.</span></li>
+      <li><b data-t="fact1">Bạn luôn là người duyệt</b><span data-t="fact1Text">Clawd chỉ báo tin. Cho phép hay từ chối vẫn do bạn bấm trong Claude Code.</span></li>
+      <li><b data-t="fact2">Dữ liệu ở lại máy bạn</b><span data-t="fact2Text">Clawd đọc hook, trạng thái session và nhật ký của app Claude ngay trên máy, và không kết nối mạng.</span></li>
+      <li><b data-t="fact3">Không lộ lệnh gốc</b><span data-t="fact3Text">Câu lệnh có thể chứa mật khẩu, nên bong bóng chỉ hiện phần mô tả.</span></li>
+      <li><b data-t="fact4">8 con vật, 10 màu mèo</b><span data-t="fact4Text">Kích thước và độ trong suốt chỉnh riêng cho con vật và bong bóng. Nền bong bóng mờ đi, chữ vẫn rõ.</span></li>
+      <li><b data-t="fact5">Gọn trên màn hình</b><span data-t="fact5Text">Bầu trời và thời tiết chỉ có ở trang này. Trên Mac, bạn chỉ thấy mèo và bong bóng trên nền trong suốt.</span></li>
+      <li><b data-t="fact6">Phiên bản 0.1</b><span data-t="fact6Text">Đây là bản phát hành đầu tiên, có tiếng Việt và tiếng Anh. Clawd vẫn đang được hoàn thiện.</span></li>
     </ul>
     <footer class="earth">
       <canvas id="earth" aria-hidden="true"></canvas>
       <p class="word" id="word" role="img" aria-label="Clawd">Clawd</p>
-      <p class="small"><span data-t="version">Bản 0.1, 2026</span><span data-t="own">Dự án cá nhân, không thuộc Anthropic</span></p>
+      <p class="small"><span data-t="version">Phiên bản 0.1, 2026</span><span data-t="own">Dự án cá nhân, không liên kết với Anthropic</span></p>
     </footer>
   </section>
 </main>
-<script src="v-c675c3eaf9/lang.js"></script>
-<script type="module" src="v-c675c3eaf9/main.js"></script>
+<script src="v-902d0d8cdf/lang.js"></script>
+<script type="module" src="v-902d0d8cdf/main.js"></script>
 </body>
 </html>
