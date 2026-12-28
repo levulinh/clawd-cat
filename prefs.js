@@ -48,6 +48,9 @@ export function createPrefs({ look, pets, isStill }) {
 
   big.addEventListener('click', () => look.set({ isBigShown: !look.now.isBigShown }))
   login.addEventListener('click', () => look.set({ startsAtLogin: !look.now.startsAtLogin }))
+  // Only shows what the switch looks like: the page has no Claude Code to listen to.
+  const listen = byId('prefs-listen')
+  listen.addEventListener('click', () => listen.setAttribute('aria-checked', listen.getAttribute('aria-checked') !== 'true'))
   reset.addEventListener('click', () => look.set(DEFAULTS))
   language.addEventListener('change', () => { if (language.value !== document.documentElement.lang) byId('lang').click() })
   theme.addEventListener('click', () => { prefs.classList.toggle('prefs--dark'); refresh() })

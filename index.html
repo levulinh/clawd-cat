@@ -24,7 +24,7 @@
     <div class="stage" id="stage">
       <canvas id="sky" aria-hidden="true"></canvas>
       <canvas id="land" aria-hidden="true"></canvas>
-      <header class="top"><a href="#ngay" data-go="#ngay">Clawd</a><nav><a data-t="navTry" href="#thu" data-go="#thu">Dùng thử</a><a data-t="navFacts" href="#ro" data-go="#ro">Cần biết</a><button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></header>
+      <header class="top"><a href="#ngay" data-go="#ngay">Clawd</a><nav><a data-t="navTry" href="#thu" data-go="#thu">Dùng thử</a><a data-t="navInstall" href="#cai" data-go="#cai">Cài</a><a data-t="navFacts" class="wide" href="#ro" data-go="#ro">Cần biết</a><button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></header>
       <div class="actor" id="actor" role="button" tabindex="0" data-t-label="stroke" aria-label="Vuốt mèo">
         <div class="bubble" id="bubble" hidden><span>website</span><b></b></div>
         <canvas id="cat" role="img" aria-label="Con mèo"></canvas>
@@ -34,7 +34,7 @@
       <section class="scene" id="ngay" data-scene>
         <h1 data-t="h1">Mèo canh Claude</h1>
         <p data-t="intro">Clawd là con mèo pixel nổi trên màn hình Mac, trông Claude Code giùm bạn. Không thích mèo thì chọn con khác.</p>
-        <div class="row"><a data-t="start" class="key" href="#lam" data-go="#lam">Giao việc cho Claude</a></div>
+        <div class="row"><a data-t="start" class="key" href="#lam" data-go="#lam">Giao việc cho Claude</a><a data-t="get" class="key key--alt" href="#cai" data-go="#cai">Tải cho Mac</a></div>
         <div class="pets"><p><span data-t="pickAnimal">Chọn con vật:</span> <b id="animal-name">Mèo</b></p><div class="animals" id="animals" role="group" data-app-label="animal" aria-label="Con vật"></div></div>
         <fieldset class="coats" id="coats"><legend><span data-t="coat">Chọn màu mèo:</span> <b id="coat-name">Cam đất</b></legend></fieldset>
       </section>
@@ -114,6 +114,7 @@
         <h3 data-app="general">Chung</h3>
         <div class="prefs-card">
           <div class="prefs-row"><p><span data-app="showBig">Hiện mèo to</span><small data-app="showBigNote">Khi ẩn, mèo nhỏ trên menu bar báo thay.</small></p><button class="switch" type="button" role="switch" id="prefs-big" data-app-label="showBig" aria-label="Hiện mèo to"></button></div>
+          <div class="prefs-row"><p><span data-app="listen">Nghe Claude Code</span><small data-app="listenNote">Thêm hook vào ~/.claude/settings.json.</small></p><button class="switch" type="button" role="switch" id="prefs-listen" data-app-label="listen" aria-label="Nghe Claude Code" aria-checked="true"></button></div>
           <div class="prefs-row"><span data-app="startAtLogin">Tự chạy khi mở máy</span><button class="switch" type="button" role="switch" id="prefs-login" data-app-label="startAtLogin" aria-label="Tự chạy khi mở máy"></button></div>
           <label class="prefs-row"><span data-app="languageTitle">Ngôn ngữ</span><select id="prefs-language"><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option></select></label>
         </div>
@@ -121,6 +122,18 @@
       </div>
     </div>
     <div class="row"><button class="key" type="button" id="prefs-theme">Xem giao diện tối</button></div>
+  </section>
+  <section class="try install" id="cai">
+    <h2 data-t="install">Cài trên Mac</h2>
+    <p data-t="installText">Cần macOS 14 trở lên và Claude Code. App miễn phí, nặng chưa tới 1 MB, chạy cả chip Apple lẫn Intel.</p>
+    <div class="row"><a data-t="download" class="key" id="download" href="https://github.com/levulinh/clawd-cat/releases/latest/download/Clawd.dmg">Tải Clawd.dmg</a></div>
+    <ol class="steps">
+      <li><b data-t="step1">Kéo vào Applications</b><span data-t="step1Text">Mở file Clawd.dmg vừa tải rồi kéo Clawd sang thư mục Applications.</span></li>
+      <li><b data-t="step2">Cho phép mở lần đầu</b><span data-t="step2Text">Bản này chưa được Apple xác minh nên macOS sẽ chặn. Bấm mở Clawd một lần, rồi vào Cài đặt hệ thống › Quyền riêng tư & Bảo mật, kéo xuống và bấm Vẫn mở.</span></li>
+      <li><b data-t="step3">Bấm Kết nối</b><span data-t="step3Text">Clawd hỏi trước khi thêm hook vào ~/.claude/settings.json, và sao lưu file cũ ngay bên cạnh.</span></li>
+      <li><b data-t="step4">Giao việc cho Claude</b><span data-t="step4Text">Gửi một câu trong Claude Code là mèo thức dậy. Session mở từ trước mà nó chưa nghe thì mở lại session đó.</span></li>
+    </ol>
+    <p class="remove" data-t="remove">Muốn gỡ: tắt “Nghe Claude Code” trong Cài đặt của Clawd, thoát app rồi xoá nó khỏi Applications.</p>
   </section>
   <section class="under" id="ro">
     <h2 data-t="facts">Dưới lớp tuyết</h2>
@@ -130,7 +143,7 @@
       <li><b data-t="fact3">Lệnh gốc được giấu</b><span data-t="fact3Text">Lệnh có thể chứa mật khẩu, nên bong bóng chỉ ghi phần mô tả.</span></li>
       <li><b data-t="fact4">Chỉnh theo ý bạn</b><span data-t="fact4Text">Có 8 con vật, riêng mèo có 10 màu. Cỡ và độ trong suốt chỉnh riêng cho con vật và cho bong bóng; nền mờ đi, chữ vẫn rõ.</span></li>
       <li><b data-t="fact5">Trên Mac không có thời tiết</b><span data-t="fact5Text">Bầu trời chỉ có ở trang này. Trên máy bạn chỉ có mèo và bong bóng, nền trong suốt.</span></li>
-      <li><b data-t="fact6">Chưa mở tải</b><span data-t="fact6Text">Đây là bản 0.1, chạy trên macOS 14 trở lên, có tiếng Việt và tiếng Anh.</span></li>
+      <li><b data-t="fact6">Bản đầu tiên</b><span data-t="fact6Text">Đây là bản 0.1, có tiếng Việt và tiếng Anh. Lỗi vặt chắc còn, tính năng cũng còn thêm.</span></li>
     </ul>
     <footer class="earth">
       <canvas id="earth" aria-hidden="true"></canvas>
