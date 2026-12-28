@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi" data-now="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clawd: con mèo canh Claude Code trên Mac</title>
+<meta name="description" content="Con mèo pixel nổi trên màn hình Mac, báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clawd: con mèo canh Claude Code trên Mac">
+<meta property="og:description" content="Con mèo pixel nổi trên màn hình Mac, báo khi Claude Code đang làm, đã xong hoặc cần bạn duyệt.">
+<meta property="og:image" content="https://clawd-cat.pages.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#76c4ce">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Handjet:wght,ELGR,ELSH@100..900,1..2,0..16&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a data-t="skip" class="skip" href="#ro">Tới phần cần biết</a>
+<main>
+  <div class="world">
+    <div class="stage" id="stage">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="land" aria-hidden="true"></canvas>
+      <header class="top"><a href="#ngay" data-go="#ngay">Clawd</a><nav><a data-t="navTry" href="#thu" data-go="#thu">Dùng thử</a><a data-t="navFacts" href="#ro" data-go="#ro">Cần biết</a><button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></header>
+      <div class="actor" id="actor" role="button" tabindex="0" data-t-label="stroke" aria-label="Vuốt mèo">
+        <div class="bubble" id="bubble" hidden><span>website</span><b></b></div>
+        <canvas id="cat" role="img" aria-label="Con mèo"></canvas>
+      </div>
+    </div>
+    <div class="scenes">
+      <section class="scene" id="ngay" data-scene>
+        <h1 data-t="h1">Mèo canh Claude</h1>
+        <p data-t="intro">Clawd là con mèo pixel nổi trên màn hình Mac, trông Claude Code giùm bạn. Không thích mèo thì chọn con khác.</p>
+        <div class="row"><a data-t="start" class="key" href="#lam" data-go="#lam">Giao việc cho Claude</a></div>
+        <div class="pets"><p><span data-t="pickAnimal">Chọn con vật:</span> <b id="animal-name">Mèo</b></p><div class="animals" id="animals" role="group" data-app-label="animal" aria-label="Con vật"></div></div>
+        <fieldset class="coats" id="coats"><legend><span data-t="coat">Chọn màu mèo:</span> <b id="coat-name">Cam đất</b></legend></fieldset>
+      </section>
+      <section class="scene" id="lam" data-scene>
+        <h2 data-t="work">Claude làm gì, nó làm nấy</h2>
+        <p data-t="workText">Đọc file thì soi kính lúp, chạy lệnh thì mở terminal, tra web thì ôm quả địa cầu. Bong bóng ghi tên session và việc đang làm.</p>
+        <div class="row works" id="works" role="group" data-t-label="works" aria-label="Chọn việc cho Claude"></div>
+      </section>
+      <section class="scene" id="can" data-scene>
+        <h2 data-t="ask">Claude cần bạn</h2>
+        <p data-t="askText">Mèo giơ tay tới khi bạn trả lời. Trên máy, bấm vào mèo là tới đúng session đang hỏi: cho Claude chạy test không?</p>
+        <div class="row"><button data-t="allow" class="key" type="button" id="allow" data-go="#xong">Cho phép</button><button data-t="deny" class="key key--alt" type="button" data-go="#ngu">Từ chối</button></div>
+      </section>
+      <section class="scene" id="xong" data-scene>
+        <h2 data-t="done">Xong, bắn pháo hoa</h2>
+        <p data-t="doneText">Mèo nhảy mừng 8 giây rồi thôi, không đòi bạn bấm tắt.</p>
+      </section>
+      <section class="scene" id="loi" data-scene>
+        <h2 data-t="fail">Lỗi thì trời mưa</h2>
+        <p data-t="failText">Claude dừng giữa chừng, mèo khóc để bạn biết mà quay lại.</p>
+      </section>
+      <section class="scene" id="ngu" data-scene>
+        <h2 data-t="sleep">Hết việc thì ngủ</h2>
+        <p data-t="sleepText">Vuốt qua vuốt lại trên người nó: nó cười, nhồi chân và thả tim, rồi ngủ tiếp.</p>
+      </section>
+    </div>
+  </div>
+  <section class="try" id="thu">
+    <h2 data-t="try">Nuôi thử một con</h2>
+    <p data-t="tryText">Kéo góc dưới bên phải của mèo để đổi cỡ. Bấm mèo nhỏ trên menu bar để mở menu; ẩn mèo to thì con nhỏ làm thay, bóng chat chuyển lên theo.</p>
+    <div class="desk" id="desk">
+      <canvas class="wall" id="wall" aria-hidden="true"></canvas>
+      <div class="bar"><span aria-hidden="true">Claude</span><button class="small-cat" type="button" id="small" data-t-label="openMenu" aria-label="Mở menu của Clawd" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><canvas></canvas></button><span aria-hidden="true">09:41</span></div>
+      <div class="window" aria-hidden="true"><p>website</p><ol id="log"></ol></div>
+      <div class="desk-cat" id="desk-cat"><canvas role="img" aria-label="Mèo to"></canvas><span class="grip" id="grip" role="slider" tabindex="0" data-t-label="size" aria-label="Cỡ mèo" aria-valuemin="4" aria-valuemax="14" aria-valuenow="9"></span></div>
+      <div class="menu" id="menu" role="menu" data-t-label="menu" aria-label="Menu của Clawd" hidden>
+        <div class="menu-head" role="presentation"><canvas></canvas><p><b id="menu-now"></b><span>website</span></p></div>
+        <hr>
+        <button class="menu-item" type="button" role="menuitemcheckbox" id="menu-big"><span data-app="showBig">Hiện mèo to</span></button>
+        <button class="menu-item menu-item--more" type="button" role="menuitem" id="menu-animal" aria-haspopup="menu" aria-expanded="false"><span data-app="animal">Con vật</span></button>
+        <button class="menu-item menu-item--more" type="button" role="menuitem" id="menu-color" aria-haspopup="menu" aria-expanded="false"><span data-app="catColor">Màu mèo</span></button>
+        <button class="menu-item" type="button" role="menuitemcheckbox" id="menu-login"><span data-app="startAtLogin">Tự chạy khi mở máy</span></button>
+        <hr>
+        <button class="menu-item" type="button" role="menuitem" id="menu-settings" data-go="#prefs"><span data-app="openSettings">Cài đặt…</span><kbd>⌘,</kbd></button>
+        <button class="menu-item" type="button" role="menuitem" disabled><span data-app="quit">Thoát Clawd</span><kbd>⌘Q</kbd></button>
+        <div class="menu menu--list" id="menu-animals" role="menu" data-app-label="animal" aria-label="Con vật" hidden></div>
+        <div class="menu menu--list" id="menu-colors" role="menu" data-app-label="catColor" aria-label="Màu mèo" hidden></div>
+      </div>
+      <div class="bubble desk-bubble" id="desk-bubble"><span>website</span><b></b></div>
+    </div>
+    <div class="row"><button data-t="hide" class="key" type="button" id="hide">Ẩn mèo to</button></div>
+  </section>
+  <section class="try tune" id="chinh">
+    <h2 data-t="tune">Chỉnh tới khi ưng</h2>
+    <p data-t="tuneText">Đây là cửa sổ Cài đặt của app, bấm và kéo thử được. Con vật và màu đổi ở mọi chỗ trên trang; cỡ, viền và độ trong suốt đổi cả mèo trên màn hình ở trên.</p>
+    <div class="prefs" id="prefs" role="group" data-app-label="settingsTitle" aria-label="Cài đặt Clawd">
+      <div class="prefs-stage" id="prefs-stage" aria-hidden="true">
+        <canvas class="wall" id="prefs-wall"></canvas>
+        <span class="lights"><i></i><i></i><i></i></span>
+        <canvas class="prefs-cat" id="prefs-cat"></canvas>
+        <div class="prefs-bubble" id="prefs-bubble"><span>website</span><b></b></div>
+      </div>
+      <div class="prefs-form">
+        <h3 data-app="pet">Mèo</h3>
+        <div class="prefs-card">
+          <div class="prefs-colors"><p><span data-app="animal">Con vật</span><output id="prefs-animal">Mèo</output></p><div class="prefs-coats prefs-animals" id="prefs-animals" role="group" data-app-label="animal" aria-label="Con vật"></div></div>
+          <div class="prefs-colors" id="prefs-colors"><p><span data-app="color">Màu</span><output id="prefs-coat">Cam đất</output></p><div class="prefs-coats" id="prefs-coats" role="group" data-app-label="catColor" aria-label="Màu mèo"></div></div>
+          <label class="prefs-row"><span data-app="size">Kích thước</span><input type="range" data-look="catSize" data-app-label="pet size" min="50" max="200" step="1" value="100"><output>100%</output></label>
+          <label class="prefs-row"><span data-app="transparency">Độ trong suốt</span><input type="range" data-look="catOpacity" data-app-label="pet transparency" min="0" max="80" step="5" value="0"><output>0%</output></label>
+          <label class="prefs-row"><span data-app="outline">Viền</span><input type="range" data-look="outline" data-app-label="pet outline" min="0" max="100" step="5" value="15"><output>15%</output></label>
+        </div>
+        <h3 data-app="bubble">Bong bóng</h3>
+        <div class="prefs-card">
+          <label class="prefs-row"><span data-app="size">Kích thước</span><input type="range" data-look="bubbleSize" data-app-label="bubble size" min="50" max="200" step="5" value="100"><output>100%</output></label>
+          <label class="prefs-row"><span data-app="transparency">Độ trong suốt</span><input type="range" data-look="bubbleOpacity" data-app-label="bubble transparency" min="0" max="80" step="5" value="0"><output>0%</output></label>
+        </div>
+        <h3 data-app="general">Chung</h3>
+        <div class="prefs-card">
+          <div class="prefs-row"><p><span data-app="showBig">Hiện mèo to</span><small data-app="showBigNote">Khi ẩn, mèo nhỏ trên menu bar báo thay.</small></p><button class="switch" type="button" role="switch" id="prefs-big" data-app-label="showBig" aria-label="Hiện mèo to"></button></div>
+          <div class="prefs-row"><span data-app="startAtLogin">Tự chạy khi mở máy</span><button class="switch" type="button" role="switch" id="prefs-login" data-app-label="startAtLogin" aria-label="Tự chạy khi mở máy"></button></div>
+          <label class="prefs-row"><span data-app="languageTitle">Ngôn ngữ</span><select id="prefs-language"><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option></select></label>
+        </div>
+        <button class="prefs-reset" type="button" id="prefs-reset" data-app="reset">Về mặc định</button>
+      </div>
+    </div>
+    <div class="row"><button class="key" type="button" id="prefs-theme">Xem giao diện tối</button></div>
+  </section>
+  <section class="under" id="ro">
+    <h2 data-t="facts">Dưới lớp tuyết</h2>
+    <ul class="facts">
+      <li><b data-t="fact1">Mèo không bấm thay bạn</b><span data-t="fact1Text">Cho phép hay từ chối vẫn là bạn bấm trong Claude Code.</span></li>
+      <li><b data-t="fact2">Không gì rời khỏi máy</b><span data-t="fact2Text">Mèo đọc hook, trạng thái session và nhật ký của app Claude ngay trên máy, không dùng mạng.</span></li>
+      <li><b data-t="fact3">Lệnh gốc được giấu</b><span data-t="fact3Text">Lệnh có thể chứa mật khẩu, nên bong bóng chỉ ghi phần mô tả.</span></li>
+      <li><b data-t="fact4">Chỉnh theo ý bạn</b><span data-t="fact4Text">Có 8 con vật, riêng mèo có 10 màu. Cỡ và độ trong suốt chỉnh riêng cho con vật và cho bong bóng; nền mờ đi, chữ vẫn rõ.</span></li>
+      <li><b data-t="fact5">Trên Mac không có thời tiết</b><span data-t="fact5Text">Bầu trời chỉ có ở trang này. Trên máy bạn chỉ có mèo và bong bóng, nền trong suốt.</span></li>
+      <li><b data-t="fact6">Chưa mở tải</b><span data-t="fact6Text">Đây là bản 0.1, chạy trên macOS 14 trở lên, có tiếng Việt và tiếng Anh.</span></li>
+    </ul>
+    <footer class="earth">
+      <canvas id="earth" aria-hidden="true"></canvas>
+      <p class="word" id="word" role="img" aria-label="Clawd">Clawd</p>
+      <p class="small"><span data-t="version">Bản 0.1, 2026</span><span data-t="own">Dự án cá nhân, không thuộc Anthropic</span></p>
+    </footer>
+  </section>
+</main>
+<script src="lang.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
